@@ -154,7 +154,7 @@ const DATA=[
   specP:[['尺寸','約 寬20 × 深22 × 高37 cm'],['螢幕','約13.3吋直立，退縮約2.6公分，後仰20°（坐在沙發上剛好正對）'],['外殼','霧面陽極鋁，大圓角窄邊罩殼，背後中空三角支架'],['攝影機','移到罩殼上緣正面，與前緣切齊不被遮擋；附隱私滑蓋與指示燈'],['喇叭','直接在罩殼下緣開孔，跟外殼一體'],['主機','收在底部橫樑內，或改外接']],hP:37,RP:100,
   sw:[['石墨鋁＋暖光',0x4a4c51,0xffb46b],['霧銀鋁＋青光',0xb9bcc1,0x5ce0d2],['深海藍鋁＋銀光',0x2c3a55,0xdfe6ee]],metal:true,h:25,R:88},
  {k:'G',name:'折板',idea:'整台像用一張鋁板折出來：螢幕背板往下走，在底部轉一個圓弧，往後平貼桌面變成腳板。喇叭孔開在這道折角的圓弧上，正面和側面都看得到。上緣旁邊一顆品牌色靜音鍵，是全身唯一的亮色。',
-  spec:[['尺寸','約 寬21 × 深21 × 高37 cm'],['螢幕','約13.3吋直立，後仰14°'],['外殼','一體折彎的陽極鋁'],['攝影機','上緣正中央，旁邊一顆品牌色靜音鍵'],['喇叭','底部折角圓弧上的孔網'],['主機','收在螢幕背板內（平板式主機板）'],['麥克風','主機艙內迷你指向型麥克風，斜45°朝前上方，經導音套從螢幕右側邊框收音'],['收音孔','右側邊框一直列15個 Ø0.5mm 雷射微孔（孔距1.2mm，總長約17mm），內貼防塵網，遠看幾乎看不到開孔'],['主機艙','螢幕背後，加深到約10.5公分，與機身同色，外殼一體成形的平整方盒'],['隔音','艙內一片直立鋁隔板把右側麥克風區和左側主機區隔開，麥克風側貼吸音棉，音源線經橡膠護線圈穿過'],['麥克風固定','L 型鋁支架鎖在前壁，兩個橡膠內襯 P 型管夾鎖在支架上；音源線用兩個線扣沿內壁固定']],
+  spec:[['尺寸','約 寬21 × 深21 × 高37 cm'],['螢幕','約13.3吋直立，後仰14°'],['外殼','一體折彎的陽極鋁'],['攝影機','上緣正中央，旁邊一顆品牌色靜音鍵'],['喇叭','底部折角圓弧上的孔網'],['主機','收在螢幕背板內（平板式主機板）'],['麥克風','主機艙內迷你指向型麥克風，斜45°朝前上方，經導音套從螢幕右側邊框收音'],['收音孔','右側邊框五列交錯共108個 Ø0.5mm 雷射微孔（孔距1.0mm，約4×22mm），背面加寬成集音腔再接導音套，內貼防塵網，遠看幾乎看不到開孔'],['主機艙','螢幕背後，加深到約10.5公分，與機身同色；上半部往前斜切成斜背，背面加斜面是一整片艙門'],['隔音','艙內一片直立鋁隔板把右側麥克風區和左側主機區隔開，麥克風側貼吸音棉，音源線經橡膠護線圈穿過'],['麥克風固定','L 型鋁支架鎖在前壁，兩個橡膠內襯 P 型管夾鎖在支架上；音源線用兩個線扣沿內壁固定']],
   varNames:['L 折','上捲','鏤空腳','捲尾'],
   varIdea:['整台像用一張鋁板折出來：螢幕背板往下走，在底部轉一個圓弧，往後平貼桌面變成腳板。喇叭孔開在這道折角的圓弧上，正面和側面都看得到。上緣旁邊一顆品牌色靜音鍵，是全身唯一的亮色。',
    '頂端也往後捲一折，跟底部的折角上下呼應，側面看像一個反過來的 C。攝影機和麥克風模組收在上面這道捲邊裡，麥克風孔開在捲邊頂上；喇叭一樣在底部折角。',
@@ -499,15 +499,61 @@ if(false){const d=DATA[5],body=new THREE.MeshPhysicalMaterial({color:d.sw[0][1],
  camC.slider=()=>camC.vi===1?{cam:true,label:'鏡頭角度',min:-5,max:30,value:camC.camAng,fmt:v=>(v>0?'上':v<0?'下':'')+Math.abs(v)+'°',set:v=>{camC.camAng=v;setCam(v)}}:null;
  concepts.push(camC);}
 
+/* 斜背主機艙：背面下半直立、上半往前45°斜切；艙門是背面＋斜面一整片折板（local -z 為背面） */
+const SLOPE_C=8;   /* 外側斜面：y - z = 8（艙盒座標） */
+function slantBox(parent,mat,{W,H,D,CAV}){
+ const PI=Math.PI,G=new THREE.Group();parent.add(G);
+ const inM=new THREE.MeshStandardMaterial({color:0x141517,roughness:0.85,side:THREE.DoubleSide});
+ const h2=H/2,d2=D/2,T=0.3,s2=Math.SQRT2,cs=SLOPE_C-T*s2,WT=W/2-9.51,TT=h2-9.01,WZ0=-d2+CAV-0.48;
+ const V=(z,y)=>new THREE.Vector2(z,y);
+ const rp=(p,pts,r0)=>{pts.forEach((P,i)=>{const r=Array.isArray(r0)?r0[i]:r0;const pr=pts[(i+pts.length-1)%pts.length],nx=pts[(i+1)%pts.length];const a=P.clone().add(pr.clone().sub(P).setLength(r)),c=P.clone().add(nx.clone().sub(P).setLength(r));if(i===0)p.moveTo(a.x,a.y);else p.lineTo(a.x,a.y);p.quadraticCurveTo(P.x,P.y,c.x,c.y)});p.closePath();return p};
+ const xExt=(shape,t,bv)=>{const g=new THREE.ExtrudeGeometry(shape,bv?{depth:t-2*bv,bevelEnabled:true,bevelSize:bv,bevelThickness:bv,bevelSegments:4,curveSegments:12}:{depth:t,bevelEnabled:false,curveSegments:12});g.rotateY(-PI/2);g.computeBoundingBox();const b=g.boundingBox;g.translate(-(b.min.x+b.max.x)/2,0,0);return toCreasedNormals(g,PI/5)};
+ /* 關門時的實心外殼（背面、斜面讓出門板厚度） */
+ const RA=1.6,z4=h2-SLOPE_C+RA*Math.tan(PI/8)+0.5;
+ const bv=0.15,cb=cs-bv*s2,sp=[V(-d2+T+bv,-h2+bv),V(d2-bv,-h2+bv),V(d2-bv,h2-bv),V(z4+bv,h2-bv),V(z4+bv,h2-T-bv),V(h2-T-bv-cb,h2-T-bv),V(-d2+T+bv,-d2+T+bv+cb)];
+ const solid=mesh(xExt(rp(new THREE.Shape(),sp,[0.1,0.3,0.3,0.03,0.03,RA-T-bv,RA-T-bv]),W,bv),mat);G.add(solid);
+ for(let i=0;i<14;i++){const v=new THREE.Mesh(new THREE.PlaneGeometry(0.22,2.2),holeMat);v.rotation.x=PI/2;v.position.set(-W*0.32+i*W*0.049,-h2-0.01,0.5);G.add(v)}
+ /* 艙門：背面＋斜面折成一片，鉸鏈在右側 */
+ const DIR=-1;   /* 鉸鏈改在左側（-x），往另一邊開 */
+ const piv=new THREE.Group();piv.position.set(DIR*W/2,0,-d2);G.add(piv);
+ const dp=[V(-d2,-h2),V(-d2,SLOPE_C-d2),V(h2-SLOPE_C,h2),V(z4,h2),V(z4,h2-T),V(h2-T-cs,h2-T),V(-d2+T,-d2+T+cs),V(-d2+T,-h2)];
+ const ds=rp(new THREE.Shape(),dp,[0,RA,RA,0,0,RA-T,RA-T,0]);
+ const door=mesh(xExt(ds,W,0.08),mat);door.position.set(-DIR*W/2,0,d2);piv.add(door);
+ const push=new THREE.Mesh(new THREE.CircleGeometry(0.22,20),new THREE.MeshPhysicalMaterial({color:0x9a9da2,metalness:1,roughness:0.35}));push.rotation.y=PI;push.position.set(-DIR*(W-1.2),-3,-0.09);piv.add(push);
+ /* 開門後才顯示：中空殼、深色內襯、電腦主機 */
+ const pc=new THREE.Group();pc.position.z=-d2+CAV*0.55;pc.visible=false;G.add(pc);
+ const Hh=new THREE.Group();Hh.position.z=-pc.position.z;pc.add(Hh);
+ const sideS=rp(new THREE.Shape(),[V(-d2+T,-h2),V(d2,-h2),V(d2,h2),V(z4,h2),V(z4,h2-T),V(h2-T-cs,h2-T),V(-d2+T,-d2+T+cs)],[0.05,0.4,0.4,0.02,0.02,RA-T,RA-T]);
+ for(const sx of[-1,1]){const sw=mesh(xExt(sideS,WT,0),mat);sw.position.x=sx*(W/2-WT/2);Hh.add(sw)}
+ const iw=W-2*WT+0.02;
+ {const f=mesh(new THREE.BoxGeometry(iw,H-2*TT+0.02,d2-WZ0),mat);f.position.set(0,0,(d2+WZ0)/2);Hh.add(f);
+  const tp=mesh(new THREE.BoxGeometry(iw,TT,d2-z4),mat);tp.position.set(0,h2-TT/2,(d2+z4)/2);Hh.add(tp);
+  const zs=9.01-cs+0.3,th=h2-T-9.01,tp2=mesh(new THREE.BoxGeometry(iw,th,z4-zs),mat);tp2.position.set(0,9.01+th/2,(z4+zs)/2);Hh.add(tp2);
+  const bt=mesh(new THREE.BoxGeometry(iw,TT,D-T),mat);bt.position.set(0,-h2+TT/2,(d2-d2+T)/2);Hh.add(bt)}
+ {const it=9.01,ci=cs,ip=[V(-d2+T,-it),V(WZ0,-it),V(WZ0,it),V(it-ci,it),V(-d2+T,-d2+T+ci)];
+  const ls=new THREE.Shape();ls.moveTo(ip[0].x,ip[0].y);for(const p of ip.slice(1))ls.lineTo(p.x,p.y);ls.closePath();
+  const lg=new THREE.ShapeGeometry(ls);lg.rotateY(-PI/2);
+  for(const sx of[-1,1]){const l=new THREE.Mesh(lg,inM);l.position.x=sx*(9.51-0.03);Hh.add(l)}
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(iw-0.04,2*it),inM);fl.position.z=WZ0-0.03;Hh.add(fl);
+  const tl=new THREE.Mesh(new THREE.PlaneGeometry(iw-0.04,WZ0-(it-ci)).rotateX(PI/2),inM);tl.position.set(0,it-0.03,(WZ0+it-ci)/2);Hh.add(tl);
+  const bl=new THREE.Mesh(new THREE.PlaneGeometry(iw-0.04,WZ0+d2-T).rotateX(PI/2),inM);bl.position.set(0,-it+0.03,(WZ0-d2+T)/2);Hh.add(bl)}
+ {const bw=9.95,bh=5.89,bd=3.35,by=-5.35;
+  const box=new THREE.Mesh(new RoundedBoxGeometry(bw,bh,bd,3,0.25),pcMat);box.position.y=by;pc.add(box);
+  for(let i=0;i<9;i++){const v=new THREE.Mesh(new THREE.PlaneGeometry(bw*0.05,bh*0.12),holeMat);v.position.set(-bw*0.3+i*bw*0.075,by-bh*0.3,-bd/2-0.01);v.rotation.y=PI;pc.add(v)}
+  const led=new THREE.Mesh(new THREE.CircleGeometry(0.15,12),new THREE.MeshBasicMaterial({color:0x6fe3c9}));led.rotation.y=PI;led.position.set(bw*0.35,by+bh*0.25,-bd/2-0.01);pc.add(led);
+  const tray=new THREE.Mesh(new THREE.BoxGeometry(bw+1.2,0.35,bd+0.6),trayMat);tray.position.y=-8.5;pc.add(tray)}
+ const focus=new THREE.Object3D();focus.position.set(0,1,-1);G.add(focus);
+ return {G,door:{piv,pc,solid,focus,dir:DIR}}}
+
 /* 收音孔＋主機艙內指向型麥克風（C款）
    收音孔：螢幕右側邊框一直列 Ø0.5mm 雷射微孔（內貼防塵網）；
    主機艙加深到約10.5公分，麥克風在艙內斜45°，前端朝前上方，用 L 型鋁支架鎖在前壁 */
 function micKit(hb,P,body,mats,D,CAV){
  const PI=Math.PI,HX=9.72,HY=3.1,SW=0.15,SH=1.8;
- /* 微孔陣列：右側邊框一直列15個 Ø0.5mm 雷射孔，孔距1.2mm，內貼防塵網 */
+ /* 微孔陣列：右側邊框五列交錯共108個 Ø0.5mm 雷射孔，孔距1.0mm，內貼防塵網 */
  const holeM=new THREE.MeshBasicMaterial({color:0x0b0c0e,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
  const hg=new THREE.CircleGeometry(0.025,16);
- for(let i=0;i<15;i++){const m=new THREE.Mesh(hg,holeM);m.position.set(HX,HY-0.84+i*0.12,0.03);P.add(m)}
+ for(let c=-2;c<=2;c++){const n=c%2?21:22;for(let i=0;i<n;i++){const m=new THREE.Mesh(hg,holeM);m.position.set(HX+c*0.09,HY-(n-1)*0.05+i*0.1,0.03);P.add(m)}}
  /* 艙內零件：hostBox 座標 → 主機艙內容群組（開門才顯示） */
  const I=new THREE.Group();I.position.z=-(CAV*0.55-D/2);hb.door.pc.add(I);
  /* 內壁位置（hostBox 座標）：右側壁 x=9.51、前壁 z、艙門內面 */
@@ -575,10 +621,13 @@ function micKit(hb,P,body,mats,D,CAV){
  /* 直立隔板：把右側麥克風區和左側主機區左右隔開，擋住主機風扇與硬碟的運轉聲；麥克風那側貼吸音棉 */
  const PX=5.75,TY=9.01,pz0=WZ,pz1=DOOR+0.25,pzc=(pz0+pz1)/2,pd=pz0-pz1;
  const plM=new THREE.MeshPhysicalMaterial({color:0x9a9da2,metalness:0.9,roughness:0.45});
- const pl=mesh(new THREE.BoxGeometry(0.12,2*TY-0.02,pd),plM);pl.position.set(PX,0,pzc);I.add(pl);
- for(const sy of[-1,1]){const f=mesh(new THREE.BoxGeometry(0.9,0.12,pd),plM);f.position.set(PX-0.39,sy*(TY-0.07),pzc);I.add(f)}
- {const ft=dotTex(44,90);const fm=new THREE.MeshStandardMaterial({color:0x4a4d52,roughness:1,map:ft});
-  const foam=mesh(new THREE.BoxGeometry(0.3,2*TY-0.5,pd-0.4),fm);foam.position.set(PX+0.06+0.15,0,pzc);I.add(foam)}
+ const CI=SLOPE_C-0.3*Math.SQRT2-0.18;
+ const xPlate=(z0,z1,y0,y1,c,t)=>{const s=new THREE.Shape(),zt=y1-c,yb=z0+c;s.moveTo(z0,y0);s.lineTo(z1,y0);s.lineTo(z1,y1);s.lineTo(zt,y1);s.lineTo(z0,yb);s.closePath();const g=new THREE.ExtrudeGeometry(s,{depth:t,bevelEnabled:false});g.rotateY(-PI/2);g.translate(t/2,0,0);return g};
+ const pl=mesh(xPlate(pz1,pz0,-TY+0.01,TY-0.01,CI,0.12),plM);pl.position.x=PX;I.add(pl);
+ {const f=mesh(new THREE.BoxGeometry(0.9,0.12,pd),plM);f.position.set(PX-0.39,-(TY-0.07),pzc);I.add(f);
+  const zt=TY-0.07-CI,f2=mesh(new THREE.BoxGeometry(0.9,0.12,pz0-zt),plM);f2.position.set(PX-0.39,TY-0.07,(pz0+zt)/2);I.add(f2)}
+ {const ft=dotTex(5,5);const fm=new THREE.MeshStandardMaterial({color:0x4a4d52,roughness:1,map:ft});
+  const foam=mesh(xPlate(pz1+0.2,pz0-0.2,-TY+0.25,TY-0.25,CI-0.3,0.3),fm);foam.position.x=PX+0.06+0.15;I.add(foam)}
  /* 音源線：往下 → 順彎靠到右側壁 → 沿壁往下 → 圓角轉向前 → 沿壁往前 → 圓角轉向左 → 穿過隔板護線圈 → 插進電腦主機頂面 */
  const XW=WX-0.31,ZB=E.z,YH=-1.75,ZF=0.1;
  const cp=[[E.x,E.y-1.0,ZB],[E.x,E.y-1.3,ZB],[E.x+0.6,E.y-1.75,ZB],[XW,E.y-2.05,ZB],[XW,-1.0,ZB],[XW,-1.45,ZB+0.12],[XW,YH,ZB+0.65],
@@ -620,7 +669,7 @@ function micKit(hb,P,body,mats,D,CAV){
   const sc=new THREE.Mesh(new THREE.PlaneGeometry(16.5,29.4),new THREE.MeshBasicMaterial({color:0x1a1a1a,toneMapped:false}));sc.position.set(0,-0.4,0.05);P.add(sc);uiMeshes.push([sc,'p']);
   const r=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.06,40).rotateX(PI/2),ringMat);r.position.set(0,15.05,0.05);P.add(r);
   const l=new THREE.Mesh(new THREE.CylinderGeometry(0.26,0.26,0.08,40).rotateX(PI/2),lensMat);l.position.set(0,15.05,0.07);P.add(l);{const an=new THREE.Group();an.position.set(0,15.05,0.1);P.add(an);G.userData.camAnchor=an}
-  {const BD=10.5,BC=10.0;const hb=hostBox(P,body,{W:21,H:20,D:BD,r:0.4,hw:19.4,hh:18.4,hcy:0,cav:BC,pc:[0.513,0.32,0.335]});hb.G.position.set(0,-4.5,-2.0-BD/2);G.userData.door=hb.door;micKit(hb,P,body,mats,BD,BC)}
+  {const BD=10.5,BC=10.0;const hb=slantBox(P,body,{W:21,H:20,D:BD,CAV:BC});hb.G.position.set(0,-4.5,-2.0-BD/2);G.userData.door=hb.door;micKit(hb,P,body,mats,BD,BC)}
   if(v===1){for(const x of[-2.5,2.5]){const m=new THREE.Mesh(new THREE.CircleGeometry(0.14,12).rotateX(-PI/2),holeMat);m.position.set(x,38.25,-6.5);G.add(m)}}
   else for(const x of[-2,2]){const m=new THREE.Mesh(new THREE.CircleGeometry(0.11,12),new THREE.MeshBasicMaterial({color:0x2a2b2e}));m.position.set(x,15.05,0.04);P.add(m)}
   const key=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.12,32).rotateX(PI/2),keyM);key.position.set(7.2,15.05,0.08);P.add(key);
@@ -872,10 +921,10 @@ function select(i){cur=i;showCur();
 tabs.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>select(+t.dataset.c)));
 tabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const L=SHOW.length,n=SHOW[(SHOW.indexOf(cur)+(e.key==='ArrowRight'?1:L-1))%L];select(n);document.getElementById('t'+n).focus()}});
 document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>view(b.dataset.v)));
-function viewBay(){const dr=concepts[cur].door;if(!dr)return view('b');const bg=dr.piv.parent;bg.updateWorldMatrix(true,false);
+function viewBay(){const dr=concepts[cur].door;if(!dr)return view('b');const bg=dr.piv.parent;bg.updateWorldMatrix(true,true);
  const q=bg.getWorldQuaternion(new THREE.Quaternion()),ctr=bg.getWorldPosition(new THREE.Vector3()),n=new THREE.Vector3(0,0,-1).applyQuaternion(q),sd=new THREE.Vector3(1,0,0).applyQuaternion(q);
- tgtGoal.copy(ctr).addScaledVector(n,-4);
- const off=n.clone().multiplyScalar(40).addScaledVector(sd,-12).add(new THREE.Vector3(0,9,0)).multiplyScalar(Math.max(1,0.72/cam.aspect));
+ if(dr.focus)tgtGoal.copy(dr.focus.getWorldPosition(new THREE.Vector3()));else tgtGoal.copy(ctr).addScaledVector(n,-4);
+ const off=n.clone().multiplyScalar(56).addScaledVector(sd,-14*(dr.dir||1)).add(new THREE.Vector3(0,12,0)).multiplyScalar(Math.max(1,0.72/cam.aspect));
  camGoal=tgtGoal.clone().add(off);anim=new THREE.Spherical().setFromVector3(off);focusTo=null;ctl.autoRotate=false;spinBtn.classList.remove('on')}
 doorBtn.addEventListener('click',()=>{setDoor(!doorOpen);if(doorOpen)viewBay();else view('q')});
 orientBtn.addEventListener('click',()=>{const c=concepts[cur];c.portrait=!c.portrait;showCur();renderInfo();view('q')});
@@ -904,7 +953,7 @@ let first=true;
 renderer.setAnimationLoop(()=>{
  if(anim){const k=reduce?1:0.09;ctl.target.lerp(tgtGoal,k);const sp=new THREE.Spherical().setFromVector3(cam.position.clone().sub(ctl.target));let dt=anim.theta-sp.theta;dt=Math.atan2(Math.sin(dt),Math.cos(dt));const dp=anim.phi-sp.phi,dr=anim.radius-sp.radius;sp.theta+=dt*k;sp.phi+=dp*k;sp.radius+=dr*k;cam.position.setFromSpherical(sp).add(ctl.target);if(Math.abs(dt)<0.003&&Math.abs(dp)<0.003&&Math.abs(dr)<0.05)anim=null}
  let moving=!!(anim||focusTo||ctl.autoRotate||performance.now()<pipUntil+100||concepts[cur].pulse);
- for(const c of concepts){if(!c.door)continue;const goal=(c===concepts[cur]&&doorOpen)?-1.85:0;if(Math.abs(goal-c.door.piv.rotation.y)>1e-3)moving=true;c.door.piv.rotation.y+=(goal-c.door.piv.rotation.y)*(reduce?1:0.1);c.door.pc.visible=c.door.piv.rotation.y<-0.25}
+ for(const c of concepts){if(!c.door)continue;const ds=c.door.dir||1,goal=(c===concepts[cur]&&doorOpen)?-1.85*ds:0;if(Math.abs(goal-c.door.piv.rotation.y)>1e-3)moving=true;c.door.piv.rotation.y+=(goal-c.door.piv.rotation.y)*(reduce?1:0.1);c.door.pc.visible=c.door.piv.rotation.y*ds<-0.25;if(c.door.solid)c.door.solid.visible=!c.door.pc.visible}
  if(focusTo){ctl.target.lerp(focusTo.t,0.12);cam.position.lerp(focusTo.p,0.12);if(cam.position.distanceTo(focusTo.p)<0.1)focusTo=null}
  for(const c of concepts)if(c.tick&&c===concepts[cur])c.tick(performance.now());
  const ch=ctl.update();
