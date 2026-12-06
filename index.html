@@ -509,7 +509,7 @@ function slantBox(parent,mat,{W,H,D,CAV}){
  const rp=(p,pts,r0)=>{pts.forEach((P,i)=>{const r=Array.isArray(r0)?r0[i]:r0;const pr=pts[(i+pts.length-1)%pts.length],nx=pts[(i+1)%pts.length];const a=P.clone().add(pr.clone().sub(P).setLength(r)),c=P.clone().add(nx.clone().sub(P).setLength(r));if(i===0)p.moveTo(a.x,a.y);else p.lineTo(a.x,a.y);p.quadraticCurveTo(P.x,P.y,c.x,c.y)});p.closePath();return p};
  const xExt=(shape,t,bv)=>{const g=new THREE.ExtrudeGeometry(shape,bv?{depth:t-2*bv,bevelEnabled:true,bevelSize:bv,bevelThickness:bv,bevelSegments:4,curveSegments:12}:{depth:t,bevelEnabled:false,curveSegments:12});g.rotateY(-PI/2);g.computeBoundingBox();const b=g.boundingBox;g.translate(-(b.min.x+b.max.x)/2,0,0);return toCreasedNormals(g,PI/5)};
  /* 關門時的實心外殼（背面、斜面讓出門板厚度） */
- const RA=1.6,z4=h2-SLOPE_C+RA*Math.tan(PI/8)+0.5;
+ const RA=1.6,z4=h2-SLOPE_C+RA+0.8;
  const bv=0.15,cb=cs-bv*s2,sp=[V(-d2+T+bv,-h2+bv),V(d2-bv,-h2+bv),V(d2-bv,h2-bv),V(z4+bv,h2-bv),V(z4+bv,h2-T-bv),V(h2-T-bv-cb,h2-T-bv),V(-d2+T+bv,-d2+T+bv+cb)];
  const solid=mesh(xExt(rp(new THREE.Shape(),sp,[0.1,0.3,0.3,0.03,0.03,RA-T-bv,RA-T-bv]),W,bv),mat);G.add(solid);
  for(let i=0;i<14;i++){const v=new THREE.Mesh(new THREE.PlaneGeometry(0.22,2.2),holeMat);v.rotation.x=PI/2;v.position.set(-W*0.32+i*W*0.049,-h2-0.01,0.5);G.add(v)}
@@ -523,15 +523,16 @@ function slantBox(parent,mat,{W,H,D,CAV}){
  /* 開門後才顯示：中空殼、深色內襯、電腦主機 */
  const pc=new THREE.Group();pc.position.z=-d2+CAV*0.55;pc.visible=false;G.add(pc);
  const Hh=new THREE.Group();Hh.position.z=-pc.position.z;pc.add(Hh);
- const sideS=rp(new THREE.Shape(),[V(-d2+T,-h2),V(d2,-h2),V(d2,h2),V(z4,h2),V(z4,h2-T),V(h2-T-cs,h2-T),V(-d2+T,-d2+T+cs)],[0.05,0.4,0.4,0.02,0.02,RA-T,RA-T]);
+ /* 開門時側板用完整外形（含圓弧斜背），從側面看跟關門時一致，不會露出缺角或內襯 */
+ const sideS=rp(new THREE.Shape(),[V(-d2,-h2),V(d2,-h2),V(d2,h2),V(h2-SLOPE_C,h2),V(-d2,SLOPE_C-d2)],[0.05,0.4,0.4,RA,RA]);
  for(const sx of[-1,1]){const sw=mesh(xExt(sideS,WT,0),mat);sw.position.x=sx*(W/2-WT/2);Hh.add(sw)}
  const iw=W-2*WT+0.02;
  {const f=mesh(new THREE.BoxGeometry(iw,H-2*TT+0.02,d2-WZ0),mat);f.position.set(0,0,(d2+WZ0)/2);Hh.add(f);
   const tp=mesh(new THREE.BoxGeometry(iw,TT,d2-z4),mat);tp.position.set(0,h2-TT/2,(d2+z4)/2);Hh.add(tp);
   const zs=9.01-cs+0.3,th=h2-T-9.01,tp2=mesh(new THREE.BoxGeometry(iw,th,z4-zs),mat);tp2.position.set(0,9.01+th/2,(z4+zs)/2);Hh.add(tp2);
   const bt=mesh(new THREE.BoxGeometry(iw,TT,D-T),mat);bt.position.set(0,-h2+TT/2,(d2-d2+T)/2);Hh.add(bt)}
- {const it=9.01,ci=cs,ip=[V(-d2+T,-it),V(WZ0,-it),V(WZ0,it),V(it-ci,it),V(-d2+T,-d2+T+ci)];
-  const ls=new THREE.Shape();ls.moveTo(ip[0].x,ip[0].y);for(const p of ip.slice(1))ls.lineTo(p.x,p.y);ls.closePath();
+ {const it=9.01,ci=cs-0.06,ip=[V(-d2+T+0.04,-it),V(WZ0,-it),V(WZ0,it),V(it-ci,it),V(-d2+T+0.04,-d2+T+0.04+ci)];
+  const ls=rp(new THREE.Shape(),ip,[0.05,0.05,0.05,0.5,RA-T+0.3]);
   const lg=new THREE.ShapeGeometry(ls);lg.rotateY(-PI/2);
   for(const sx of[-1,1]){const l=new THREE.Mesh(lg,inM);l.position.x=sx*(9.51-0.03);Hh.add(l)}
   const fl=new THREE.Mesh(new THREE.PlaneGeometry(iw-0.04,2*it),inM);fl.position.z=WZ0-0.03;Hh.add(fl);
@@ -622,7 +623,7 @@ function micKit(hb,P,body,mats,D,CAV){
  const PX=5.75,TY=9.01,pz0=WZ,pz1=DOOR+0.25,pzc=(pz0+pz1)/2,pd=pz0-pz1;
  const plM=new THREE.MeshPhysicalMaterial({color:0x9a9da2,metalness:0.9,roughness:0.45});
  const CI=SLOPE_C-0.3*Math.SQRT2-0.18;
- const xPlate=(z0,z1,y0,y1,c,t)=>{const s=new THREE.Shape(),zt=y1-c,yb=z0+c;s.moveTo(z0,y0);s.lineTo(z1,y0);s.lineTo(z1,y1);s.lineTo(zt,y1);s.lineTo(z0,yb);s.closePath();const g=new THREE.ExtrudeGeometry(s,{depth:t,bevelEnabled:false});g.rotateY(-PI/2);g.translate(t/2,0,0);return g};
+ const xPlate=(z0,z1,y0,y1,c,t)=>{const s=new THREE.Shape(),zt=y1-c,yb=z0+c,R1=0.5,R2=1.6,k=Math.SQRT1_2;s.moveTo(z0,y0);s.lineTo(z1,y0);s.lineTo(z1,y1);s.lineTo(zt+R1,y1);s.quadraticCurveTo(zt,y1,zt-R1*k,y1-R1*k);s.lineTo(z0+R2*k,yb+R2*k);s.quadraticCurveTo(z0,yb,z0,yb-R2);s.closePath();const g=new THREE.ExtrudeGeometry(s,{depth:t,bevelEnabled:false});g.rotateY(-PI/2);g.translate(t/2,0,0);return g};
  const pl=mesh(xPlate(pz1,pz0,-TY+0.01,TY-0.01,CI,0.12),plM);pl.position.x=PX;I.add(pl);
  {const f=mesh(new THREE.BoxGeometry(0.9,0.12,pd),plM);f.position.set(PX-0.39,-(TY-0.07),pzc);I.add(f);
   const zt=TY-0.07-CI,f2=mesh(new THREE.BoxGeometry(0.9,0.12,pz0-zt),plM);f2.position.set(PX-0.39,TY-0.07,(pz0+zt)/2);I.add(f2)}
