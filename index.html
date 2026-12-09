@@ -212,7 +212,7 @@ const userG=new THREE.Group();userG.visible=false;
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(800,800),new THREE.ShadowMaterial({opacity:0.2}));
 ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
 /* C款 L折（後仰15°）的關鍵點，世界座標 cm：桌面 y=0。螢幕中心、玻璃上下緣、指尖觸點由折板幾何算出 */
-const personG=new THREE.Group();userG.add(personG);   /* 簡易人形：3D 人形模型載入前（或載入失敗時）的替代 */
+const personG=new THREE.Group();personG.visible=false;userG.add(personG);   /* 簡易人形：只在 3D 人形模型載入失敗時才顯示 */
 const USER={eye:new THREE.Vector3(0,49,55.4),scr:new THREE.Vector3(0,20.75,0.4),scrBot:new THREE.Vector3(0,5.87,4.34),scrTop:new THREE.Vector3(0,36.39,-3.84),tip:[4,15.3,2.6]};
 {const PI=Math.PI;
  const um=(g,m)=>{const o=new THREE.Mesh(g,m);o.castShadow=true;o.receiveShadow=true;return o};
@@ -322,7 +322,7 @@ function loadPerson(){if(personLoad)return personLoad;
    for(const n of['Middle','Ring','Pinky'])for(let i=1;i<=3;i++){const f=B('RightHand'+n+i);if(f)f.rotateZ(i===1?0.9:1.1)}}
   root.updateMatrixWorld(true);
   userG.add(root);personG.visible=false;kick();
- }catch(e){console.warn('人形模型載入失敗，改用簡易人形',e)}})();
+ }catch(e){console.warn('人形模型載入失敗，改用簡易人形',e);personG.visible=true;kick()}})();
  return personLoad}
 /* 使用者情境的尺寸標註：開情境時才建（等字型載入），永遠畫在最上層 */
 const dimG=new THREE.Group();userG.add(dimG);let dimsBuilt=false;
@@ -1044,6 +1044,8 @@ function viewCover(){const cv=concepts[cur].cover;if(!cv)return;cv.M.updateWorld
  camGoal=tgtGoal.clone().add(off);anim=new THREE.Spherical().setFromVector3(off);focusTo=null;ctl.autoRotate=false;spinBtn.classList.remove('on')}
 coverBtn.addEventListener('click',()=>{setCover(!coverOpen);if(coverOpen)viewCover();else view('q')});
 orientBtn.addEventListener('click',()=>{const c=concepts[cur];c.portrait=!c.portrait;showCur();renderInfo();view('q')});
+/* 頁面閒置時先在背景載入人形模型，按「使用者情境」時直接出現新人物 */
+(window.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>loadPerson(),{timeout:4000});
 document.getElementById('userBtn').addEventListener('click',e=>{userG.visible=!userG.visible;if(userG.visible){buildDims();loadPerson()}ground.position.y=userG.visible?-100:0;{const b=userG.visible?130:40;Object.assign(sun.shadow.camera,{left:-b,right:b,top:b,bottom:-b});sun.shadow.camera.updateProjectionMatrix()}e.currentTarget.classList.toggle('on',userG.visible);view(userG.visible?'s':'q')});
 spinBtn.addEventListener('click',()=>{ctl.autoRotate=!ctl.autoRotate;spinBtn.classList.toggle('on',ctl.autoRotate)});
 ctl.addEventListener('start',()=>{anim=null;focusTo=null});
