@@ -155,7 +155,7 @@ const DATA=[
   specP:[['尺寸','約 寬20 × 深22 × 高37 cm'],['螢幕','約13.3吋直立，退縮約2.6公分，後仰20°（坐在沙發上剛好正對）'],['外殼','霧面陽極鋁，大圓角窄邊罩殼，背後中空三角支架'],['攝影機','移到罩殼上緣正面，與前緣切齊不被遮擋；附隱私滑蓋與指示燈'],['喇叭','直接在罩殼下緣開孔，跟外殼一體'],['主機','收在底部橫樑內，或改外接']],hP:37,RP:100,
   sw:[['石墨鋁＋暖光',0x4a4c51,0xffb46b],['霧銀鋁＋青光',0xb9bcc1,0x5ce0d2],['深海藍鋁＋銀光',0x2c3a55,0xdfe6ee]],metal:true,h:25,R:88},
  {k:'G',name:'折板',idea:'整台像用一張鋁板折出來：螢幕背板往下走，在底部轉一個圓弧，往後平貼桌面變成腳板。喇叭孔開在這道折角的圓弧上，正面和側面都看得到。上緣旁邊一顆品牌色靜音鍵，是全身唯一的亮色。',
-  spec:[['尺寸','約 寬21 × 深21 × 高44 cm（含麥克風外罩）'],['螢幕','約13.3吋直立，後仰15°（相對鉛直）'],['外殼','一體折彎的陽極鋁，上緣加一道往後延伸約4.4公分的肩台'],['攝影機','肩台上偏左的鏡頭凸台，鏡頭右側一顆黃色指示燈；螢幕上緣右側一顆品牌色靜音鍵'],['麥克風','肩台上偏右，熱靴座＋防震架＋槍型指向性麥克風，下墊15°斜塊讓麥克風保持水平朝前'],['麥克風外罩','可拆式銀白 U 型外罩（頂＋左右兩片，前後開口），內側貼吸音棉；坐在兩顆滾花螺柱上，頂部手轉螺絲，免工具拆裝'],['喇叭','底部折角圓弧上的孔網'],['主機艙','螢幕背後，深約10.5公分，與機身同色；上半部往前斜切成斜背，背面加斜面是一整片艙門；主機置中'],['走線','麥克風音源線從熱靴座下方穿進機身，沿螢幕背板內側往下接進主機艙']],
+  spec:[['尺寸','約 寬21 × 深21 × 高42 cm（含麥克風外罩）'],['螢幕','約13.3吋直立，後仰15°（相對鉛直）'],['外殼','一體折彎的陽極鋁，上緣加一道往後延伸約4.4公分的肩台'],['攝影機','肩台上偏左的鏡頭凸台，鏡頭右側一顆黃色指示燈；螢幕上緣右側一顆品牌色靜音鍵'],['麥克風','肩台上偏右，COMICA 迷你指向型麥克風（圓柱機身 Ø21 × 長85 mm），機身水平、正前方對準客人；前端深灰網面收音，側面有收音槽。用兩個橡膠內襯 P 型管夾固定，前一個鎖在15°斜塊（上表面水平）上，後一個鎖在斜塊往後延伸的同色托架上'],['麥克風外罩','可拆式一體圓角長罩，與機身同色；頂部、左右和背面封閉，只留正面開口收音，尾端收圓，兩側往下包住托架。內側貼吸音棉，麥克風四周留約4 mm 間隙，前端比外罩前緣內退約3 mm；坐在兩顆滾花螺柱上，頂部後段一顆手轉螺絲鎖進托架，免工具拆裝'],['喇叭','底部折角圓弧上的孔網'],['主機艙','螢幕背後，深約10.5公分，與機身同色；上半部往前斜切成斜背，背面加斜面是一整片艙門；主機置中'],['走線','麥克風音源線從機身尾端以 L 型插頭往下穿進托架，在托架內往前回到肩台，再沿螢幕背板內側往下接進主機艙']],
   cond:[['桌面高度','100 cm，機台直接放桌面，不加高'],['使用者','身高160 cm 站姿，眼高約149 cm'],['觀看距離','眼睛到螢幕中心水平約55 cm（依實測調整）'],['螢幕','後仰15°（相對鉛直），中心離桌面約21 cm'],['下視角','約27°（55 cm 時）；往前站到約49 cm 為30°'],['收音','頂部指向性麥克風，對準使用者嘴部集中收音']],
   varNames:['L 折','上捲','鏤空腳','捲尾'],
   varIdea:['整台像用一張鋁板折出來：螢幕背板往下走，在底部轉一個圓弧，往後平貼桌面變成腳板。喇叭孔開在這道折角的圓弧上，正面和側面都看得到。上緣旁邊一顆品牌色靜音鍵，是全身唯一的亮色。',
@@ -661,19 +661,18 @@ function slantBox(parent,mat,{W,H,D,CAV}){
  const focus=new THREE.Object3D();focus.position.set(0,1,-1);G.add(focus);
  return {G,door:{piv,pc,solid,focus,dir:DIR}}}
 
-/* G 折板（C款 L折）：螢幕後仰15°；上緣加肩台，鏡頭凸台偏左、指向性麥克風＋可拆外罩偏右 */
+/* G 折板（C款 L折）：螢幕後仰15°；上緣加肩台，鏡頭凸台偏左、COMICA 指向型麥克風＋可拆一體長罩偏右 */
 {const d=DATA[6],body=new THREE.MeshPhysicalMaterial({color:d.sw[0][1],metalness:0.9,roughness:0.36,anisotropy:0.3,anisotropyRotation:Math.PI/2,clearcoat:0.15,clearcoatRoughness:0.5});
  const keyM=new THREE.MeshStandardMaterial({color:d.sw[0][2],roughness:0.4});
  const scrM=new THREE.MeshPhysicalMaterial({color:0x07080a,roughness:0.3,clearcoat:0.4,clearcoatRoughness:0.25});
  const PI=Math.PI,A=15*PI/180,cA=Math.cos(A),sA=Math.sin(A),tA=Math.tan(A),mats=[body];
  const rpoly=(p,pts,r0)=>{pts.forEach((P,i)=>{const r=Array.isArray(r0)?r0[i]:r0;const pr=pts[(i+pts.length-1)%pts.length],nx=pts[(i+1)%pts.length];const a=P.clone().add(pr.clone().sub(P).setLength(r)),c=P.clone().add(nx.clone().sub(P).setLength(r));if(i===0)p.moveTo(a.x,a.y);else p.lineTo(a.x,a.y);p.quadraticCurveTo(P.x,P.y,c.x,c.y)});p.closePath();return p};
  const V=(x,y)=>new THREE.Vector2(x,y);
- /* 泡棉紋理（吸音棉、防風海綿共用） */
+ /* 泡棉紋理（吸音棉） */
  const foamTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,128,128);
   for(let i=0;i<1400;i++){const v=60+Math.random()*120|0;g.fillStyle=`rgb(${v},${v},${v})`;g.beginPath();g.arc(Math.random()*128,Math.random()*128,0.8+Math.random()*1.6,0,PI*2);g.fill()}
   const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,3);return t})();
  const foamM=new THREE.MeshStandardMaterial({color:0x2c2e31,roughness:1,map:foamTex,bumpMap:foamTex,bumpScale:0.6});
- const windM=new THREE.MeshStandardMaterial({color:0x1d1e20,roughness:1,map:foamTex,bumpMap:foamTex,bumpScale:0.8});
  const coverM=new THREE.MeshPhysicalMaterial({color:0xe6e8eb,metalness:0.85,roughness:0.3,clearcoat:0.3,clearcoatRoughness:0.3,side:THREE.DoubleSide});
  const knurlM=new THREE.MeshPhysicalMaterial({color:0xc2c5c9,metalness:1,roughness:0.32,flatShading:true});
  const blkM=new THREE.MeshStandardMaterial({color:0x17181a,roughness:0.55,metalness:0.2});
@@ -702,36 +701,58 @@ function slantBox(parent,mat,{W,H,D,CAV}){
    const l=new THREE.Mesh(new THREE.SphereGeometry(0.56,40,20,0,PI*2,0,PI/2).rotateX(PI/2),lensMat);l.scale.z=0.35;l.position.set(lx,ly,fz+0.15);P.add(l);
    const led=new THREE.Mesh(new RoundedBoxGeometry(0.62,0.3,0.1,2,0.12),ledM);led.position.set(cx+1.45,ly,fz+0.05);P.add(led);
    const an=new THREE.Group();an.position.set(lx,ly,fz+0.2);P.add(an);G.userData.camAnchor=an}
-  /* 麥克風座：15°斜塊讓上表面保持水平；M 群組為水平座標，z 朝正前方 */
+  /* 麥克風座：15°斜塊讓上表面保持水平，往後接一支同色托架；M 群組為水平座標，z 朝正前方 */
   const mx=3.7,zb=-4.45,zf=-0.3,yb=TOP+1.5,yf=yb-(zf-zb)*tA;
-  {const w=mesh(ext(s=>rpoly(s,[V(zb+0.15,TOP-0.1),V(zf-0.15,TOP-0.1),V(zf-0.15,yf-0.3),V(zb+0.15,yb-0.3)],[0.05,0.05,0.2,0.3]),6.2,0.15),body);w.position.x=mx;P.add(w)}
+  {const w=mesh(ext(s=>rpoly(s,[V(zb+0.15,TOP-0.1),V(zf-0.15,TOP-0.1),V(zf-0.15,yf-0.3),V(zb+0.15,yb-0.3)],[0.05,0.05,0.2,0.3]),3.3,0.15),body);w.position.x=mx;P.add(w)}
   const M=new THREE.Group(),zm=(zb+zf)/2;M.position.set(mx,yb-(zm-zb)*tA,zm);M.rotation.x=A;P.add(M);G.userData.micM=M;
-  /* 熱靴座＋防震架＋短槍型麥克風（黑色防風海綿） */
-  {const mz=0.3;
-   const shoe=mesh(new RoundedBoxGeometry(1.9,0.35,1.9,2,0.08),blkM);shoe.position.set(0,0.18,mz);M.add(shoe);
-   const clamp=mesh(new RoundedBoxGeometry(1.3,0.5,1.3,2,0.12),blkM);clamp.position.set(0,0.6,mz);M.add(clamp);
-   const wheel=mesh(new THREE.CylinderGeometry(0.75,0.75,0.18,28),knurlM);wheel.position.set(0,0.95,mz);M.add(wheel);
-   const stem=mesh(new THREE.CylinderGeometry(0.22,0.22,0.5,16),blkM);stem.position.set(0,1.2,mz);M.add(stem);
-   const cr=mesh(new THREE.TorusGeometry(1.42,0.13,10,40,PI).rotateZ(PI),blkM);cr.position.set(0,2.75,mz);M.add(cr);
-   for(const sx of[-1,1]){const k=mesh(new THREE.SphereGeometry(0.2,16,10),blkM);k.position.set(sx*1.42,2.75,mz);M.add(k)}
-   const ball=mesh(new THREE.SphereGeometry(1.25,48,28),windM);ball.scale.set(1,1.12,1.05);ball.position.set(0,2.75,mz);M.add(ball)}
-  /* 兩顆滾花螺柱：外罩兩側牆坐在上面 */
-  const WX=2.67;
-  for(const sx of[-1,1]){const p=mesh(new THREE.CylinderGeometry(0.45,0.45,0.45,24),knurlM);p.position.set(sx*WX,0.225,0);M.add(p);
-   const sl=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.03,0.06),holeMat);sl.position.set(sx*WX,0.455,0);M.add(sl)}
-  /* 可拆式銀白 U 型外罩：頂＋左右兩片、前後開口，內側貼吸音棉，頂部手轉螺絲 */
+  {const br=mesh(new RoundedBoxGeometry(3.3,0.45,7.9,3,0.15),body);br.position.set(0,-0.225,-5.45);M.add(br);
+   const sh=new THREE.Mesh(new THREE.CircleGeometry(0.3,24).rotateX(-PI/2),holeMat);sh.position.set(0,0.003,-8.4);M.add(sh)}
+  /* COMICA 迷你指向型麥克風：圓柱機身 Ø21 × 長85 mm，水平朝前；前端深灰網面，側面收音槽 */
+  const MR=1.05,MLEN=8.5,HA=1.35,ZF=2.15-0.3;
+  {const mic=new THREE.Group();mic.position.y=HA;M.add(mic);
+   const cz=g=>g.rotateX(PI/2);
+   const bd=mesh(cz(new THREE.CylinderGeometry(MR,MR,MLEN-0.5,48)),blkM);bd.position.z=ZF-MLEN/2;mic.add(bd);
+   const f1=mesh(cz(new THREE.CylinderGeometry(MR-0.05,MR-0.05,0.25,48)),blkM);f1.position.z=ZF-0.125;mic.add(f1);
+   const b1=mesh(cz(new THREE.CylinderGeometry(MR-0.07,MR-0.07,0.25,48)),blkM);b1.position.z=ZF-MLEN+0.125;mic.add(b1);
+   const fc=new THREE.Mesh(new THREE.CircleGeometry(MR-0.2,40),new THREE.MeshStandardMaterial({color:0x3e4044,roughness:0.95}));fc.position.z=ZF+0.004;mic.add(fc);
+   const slot=new THREE.MeshBasicMaterial({color:0x050505});
+   for(let i=0;i<8;i++){const a=i/8*PI*2,o=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.12,2.6),slot);o.position.set(Math.cos(a)*(MR+0.004),Math.sin(a)*(MR+0.004),ZF-2.1);o.rotation.z=a;mic.add(o)}
+   /* 尾端 3.5mm 接頭＋L 型彎頭往下，音源線穿進托架 */
+   const pinM=new THREE.MeshPhysicalMaterial({color:0xb9bcc0,metalness:1,roughness:0.3});
+   const pin=mesh(cz(new THREE.CylinderGeometry(0.18,0.18,0.4,16)),pinM);pin.position.z=ZF-MLEN-0.2;mic.add(pin);
+   const pl=mesh(cz(new THREE.CylinderGeometry(0.42,0.42,0.8,24)),blkM);pl.position.z=ZF-MLEN-0.75;mic.add(pl);
+   const el=mesh(new THREE.CylinderGeometry(0.38,0.38,1.0,24),blkM);el.position.set(0,-0.45,ZF-MLEN-1.0);mic.add(el);
+   /* 兩個橡膠內襯 P 型管夾：前一個鎖在斜塊、後一個鎖在托架 */
+   const alu=new THREE.MeshPhysicalMaterial({color:0xb7babe,metalness:1,roughness:0.35}),rub=new THREE.MeshStandardMaterial({color:0x2e3034,roughness:0.95});
+   for(const zc of[ZF-2,ZF-7]){
+    const band=mesh(cz(new THREE.CylinderGeometry(MR+0.2,MR+0.2,0.7,40,1,true)),alu);band.position.z=zc;mic.add(band);
+    const ln=mesh(cz(new THREE.CylinderGeometry(MR+0.09,MR+0.09,0.8,40,1,true)),rub);ln.position.z=zc;mic.add(ln);
+    const st=mesh(new THREE.BoxGeometry(0.3,HA-MR,0.7),alu);st.position.set(0.55,-HA+(HA-MR)/2,zc);mic.add(st);
+    const ft=mesh(new RoundedBoxGeometry(2.0,0.12,0.7,2,0.04),alu);ft.position.set(0.9,-HA+0.06,zc);mic.add(ft);
+    const hd=mesh(new THREE.CylinderGeometry(0.22,0.22,0.1,20),knurlM);hd.position.set(1.5,-HA+0.17,zc);mic.add(hd)}}
+  /* 兩顆滾花螺柱：在斜塊前段左右，外罩內側的兩片托耳坐在上面 */
+  const WX=1.3,SZ=1.2;
+  for(const sx of[-1,1]){const p=mesh(new THREE.CylinderGeometry(0.4,0.4,0.45,24),knurlM);p.position.set(sx*WX,0.225,SZ);M.add(p);
+   const sl=new THREE.Mesh(new THREE.BoxGeometry(0.46,0.03,0.06),holeMat);sl.position.set(sx*WX,0.455,SZ);M.add(sl)}
+  /* 可拆式一體圓角長罩：與機身同色，頂、左右、背面封閉，只留正面開口；側邊往下包住托架，尾端收圓；內側貼吸音棉，頂部後段一顆手轉螺絲鎖進托架 */
   const CG=new THREE.Group();CG.position.y=0.45;M.add(CG);
-  {const HO=4.6,s=new THREE.Shape();s.moveTo(-2.8,0);s.lineTo(-2.8,HO-1.0);s.quadraticCurveTo(-2.8,HO,-1.8,HO);s.lineTo(1.8,HO);s.quadraticCurveTo(2.8,HO,2.8,HO-1.0);s.lineTo(2.8,0);
-   s.lineTo(2.55,0);s.lineTo(2.55,HO-1.0);s.quadraticCurveTo(2.55,HO-0.25,1.8,HO-0.25);s.lineTo(-1.8,HO-0.25);s.quadraticCurveTo(-2.55,HO-0.25,-2.55,HO-1.0);s.lineTo(-2.55,0);s.closePath();
-   const cg=new THREE.ExtrudeGeometry(s,{depth:4.3-0.1,bevelEnabled:true,bevelSize:0.04,bevelThickness:0.05,bevelSegments:2,curveSegments:16});cg.translate(0,0,-(4.3-0.1)/2);
-   const cv=mesh(toCreasedNormals(cg,PI/5),coverM);CG.add(cv);
-   for(const sx of[-1,1]){const f=mesh(new THREE.BoxGeometry(0.32,3.4,4.0),foamM);f.position.set(sx*(2.55-0.16),1.8,0);CG.add(f)}
-   const ft=mesh(new THREE.BoxGeometry(4.1,0.32,4.0),foamM);ft.position.set(0,HO-0.25-0.16,0);CG.add(ft);
-   const kb=mesh(new THREE.CylinderGeometry(0.5,0.5,0.5,24),knurlM);kb.position.set(0,HO+0.25,0);CG.add(kb);
-   const kc=mesh(new THREE.CylinderGeometry(0.36,0.36,0.04,24),ringMat);kc.position.set(0,HO+0.52,0);CG.add(kc)}
-  /* 拆開外罩時顯示的對位虛線 */
+  {const HO=2.95,W=2.0,T=0.25,Z0=2.15,Z1=-9.75,YB=-0.9,RC=1.4,E=0.55,s=new THREE.Shape();
+   s.moveTo(-W,YB);s.lineTo(-W,HO-RC);s.quadraticCurveTo(-W,HO,-W+RC,HO);s.lineTo(W-RC,HO);s.quadraticCurveTo(W,HO,W,HO-RC);s.lineTo(W,YB);
+   s.lineTo(W-T,YB);s.lineTo(W-T,HO-RC);s.quadraticCurveTo(W-T,HO-T,W-RC,HO-T);s.lineTo(-W+RC,HO-T);s.quadraticCurveTo(-W+T,HO-T,-W+T,HO-RC);s.lineTo(-W+T,YB);s.closePath();
+   const L=Z0-Z1-E-0.1,cg=new THREE.ExtrudeGeometry(s,{depth:L,bevelEnabled:true,bevelSize:0.04,bevelThickness:0.05,bevelSegments:2,curveSegments:16});cg.translate(0,0,Z1+E+0.05);
+   CG.add(mesh(toCreasedNormals(cg,PI/5),body));
+   const bs=new THREE.Shape(),yb2=YB+E;bs.moveTo(-W+E,yb2);bs.lineTo(-W+E,HO-RC);bs.quadraticCurveTo(-W+E,HO-E,-W+RC,HO-E);bs.lineTo(W-RC,HO-E);bs.quadraticCurveTo(W-E,HO-E,W-E,HO-RC);bs.lineTo(W-E,yb2);bs.closePath();
+   const bg=new THREE.ExtrudeGeometry(bs,{depth:0.05,bevelEnabled:true,bevelSize:E,bevelThickness:E,bevelSegments:12,curveSegments:24});bg.translate(0,0,Z1+E);CG.add(mesh(toCreasedNormals(bg,PI/4),body));
+   const zi=Z1+2*E+0.1,Li=Z0-zi-0.1,zc=(Z0+zi)/2,FH=HO-RC-0.1;
+   for(const sx of[-1,1]){const f=mesh(new THREE.BoxGeometry(0.3,FH,Li),foamM);f.position.set(sx*(W-T-0.15),FH/2+0.05,zc);CG.add(f);
+    const tab=mesh(new THREE.BoxGeometry(0.5,0.15,0.9),body);tab.position.set(sx*(W-T-0.25),-0.075,SZ);CG.add(tab)}
+   const ft=mesh(new THREE.BoxGeometry(2*(W-T)-2.4,0.3,Li),foamM);ft.position.set(0,HO-T-0.15,zc);CG.add(ft);
+   const bf=mesh(new THREE.BoxGeometry(2*(W-T)-0.9,HO-RC,0.3),foamM);bf.position.set(0,(HO-RC)/2+0.1,zi+0.15);CG.add(bf);
+   const kb=mesh(new THREE.CylinderGeometry(0.45,0.45,0.45,24),knurlM);kb.position.set(0,HO+0.22,-8.4);CG.add(kb);
+   const kc=mesh(new THREE.CylinderGeometry(0.32,0.32,0.04,24),ringMat);kc.position.set(0,HO+0.46,-8.4);CG.add(kc)}
+  /* 拆開外罩時顯示的對位虛線：兩顆螺柱＋後段手轉螺絲 */
   const LIFT=5.5,lm=new THREE.LineDashedMaterial({color:0x5f6b68,dashSize:0.32,gapSize:0.22}),lines=new THREE.Group();lines.visible=false;M.add(lines);
-  for(const sx of[-1,1])for(const z of[-1.6,1.6]){const lg=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(sx*WX,0.45,z),new THREE.Vector3(sx*WX,0.45+LIFT,z)]);const ln=new THREE.Line(lg,lm);ln.computeLineDistances();lines.add(ln)}
+  for(const [x,y0,z] of[[-WX,0.45,SZ],[WX,0.45,SZ],[0,0,-8.4]]){const lg=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,y0,z),new THREE.Vector3(x,0.45+LIFT+(z<0?2.95:0),z)]);const ln=new THREE.Line(lg,lm);ln.computeLineDistances();lines.add(ln)}
   G.userData.cover={g:CG,lines,M,lift:LIFT};
   return G}
  const vars=[fold()];
